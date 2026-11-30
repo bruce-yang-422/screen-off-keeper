@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://bruce-yang-422.github.io/screen-off-keeper/</loc>
+    <loc>https://screenoff.stack-base.com/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://bruce-yang-422.github.io/screen-off-keeper/assets/og-image.jpg</image:loc>
+      <image:loc>https://screenoff.stack-base.com/assets/og-image.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bruce-yang-422.github.io/screen-off-keeper/docs/images/screenshot-guarding-zh-TW.png</image:loc>
+      <image:loc>https://screenoff.stack-base.com/docs/images/screenshot-guarding-zh-TW.png</image:loc>
     </image:image>
   </url>
 </urlset>
