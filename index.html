@@ -176,10 +176,10 @@
     .cta { display: flex; flex-wrap: wrap; gap: 14px; }
     .meta { margin-top: 18px; color: var(--subtle); font-size: 14px; }
     .shot {
-      border-radius: 14px; overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 8px rgba(255, 255, 255, .02);
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
     }
+    .shot img { border-radius: inherit; }
 
     /* 區塊 */
     section { padding: 88px 0; }
@@ -214,8 +214,6 @@
     .pain h3 { margin: 4px 0 4px; }
 
     /* 使用步驟 */
-    .steps { counter-reset: step; }
-    .step { position: relative; padding-left: 0; }
     .step .tag {
       display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px;
       border-radius: 999px; margin-bottom: 4px;
@@ -342,7 +340,7 @@
         <p class="meta">最新版本 v1.0.0 · 單一執行檔約 49 MB · 不需要系統管理員權限</p>
       </div>
       <figure class="shot">
-        <img src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542"
+        <img src="docs/images/screenshot-guarding-zh-TW.png" width="634" height="536"
              alt="螢幕熄燈守門員守護中的畫面：主機不休眠，閒置 5 分鐘自動關螢幕" fetchpriority="high">
       </figure>
     </div>
@@ -431,7 +429,7 @@
     <div class="wrap">
       <h2 id="how-title">三個按鈕，就這麼簡單</h2>
       <p class="section-sub">白天保持待機，完全不影響工作；睡前或離開座位時按一下就好。</p>
-      <div class="grid grid-3 steps">
+      <div class="grid grid-3">
         <div class="card step">
           <span class="tag g">▶ 開始守護</span>
           <h3>閒置 5 分鐘自動關螢幕</h3>
@@ -451,12 +449,12 @@
 
       <div class="grid grid-2" style="margin-top: 48px;">
         <figure>
-          <img class="shot" src="docs/images/screenshot-idle-zh-TW.png" width="640" height="542" loading="lazy"
+          <img class="shot" src="docs/images/screenshot-idle-zh-TW.png" width="634" height="536" loading="lazy"
                alt="螢幕熄燈守門員待機中的畫面">
           <figcaption>待機中：白天正常使用，不做任何干預</figcaption>
         </figure>
         <figure>
-          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542" loading="lazy"
+          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="634" height="536" loading="lazy"
                alt="螢幕熄燈守門員守護中的畫面，顯示有效閒置時間">
           <figcaption>守護中：顯示有效閒置時間，滿 5 分鐘就關螢幕</figcaption>
         </figure>
@@ -501,15 +499,15 @@
       <p class="section-sub">每種語言都依當地習慣用字撰寫，並使用合適的字型顯示。</p>
       <div class="grid grid-3">
         <figure>
-          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542" loading="lazy" alt="繁體中文介面：螢幕熄燈守門員">
+          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="634" height="536" loading="lazy" alt="繁體中文介面：螢幕熄燈守門員">
           <figcaption>繁體中文</figcaption>
         </figure>
         <figure>
-          <img class="shot" src="docs/images/screenshot-guarding-en.png" width="640" height="542" loading="lazy" alt="English interface: Screen Off Keeper">
+          <img class="shot" src="docs/images/screenshot-guarding-en.png" width="634" height="536" loading="lazy" alt="English interface: Screen Off Keeper">
           <figcaption>English</figcaption>
         </figure>
         <figure>
-          <img class="shot" src="docs/images/screenshot-guarding-ja.png" width="640" height="542" loading="lazy" alt="日本語の画面：画面消灯キーパー">
+          <img class="shot" src="docs/images/screenshot-guarding-ja.png" width="634" height="536" loading="lazy" alt="日本語の画面：画面消灯キーパー">
           <figcaption>日本語</figcaption>
         </figure>
       </div>
