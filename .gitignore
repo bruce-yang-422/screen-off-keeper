@@ -1,0 +1,63 @@
+# ===== .NET 建置輸出 =====
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm64/
+
+# ===== 打包輸出（免安裝版 exe 請放到 GitHub Releases，不要提交到版本庫）=====
+publish/
+*.zip
+
+# ===== NuGet =====
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# ===== Visual Studio =====
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ===== JetBrains Rider =====
+.idea/
+*.sln.iml
+
+# ===== VS Code（保留共用設定）=====
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===== 測試與覆蓋率 =====
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+
+# ===== 記錄檔與暫存檔 =====
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# ===== 作業系統產生的檔案 =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ===== 本機設定與機密 =====
+.env
+*.pfx
+*.snk

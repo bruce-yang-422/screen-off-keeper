@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ScreenOffKeeper</RootNamespace>
+    <AssemblyName>screen_off_keeper</AssemblyName>
+    <Product>螢幕熄燈守門員 (Screen Off Keeper)</Product>
+    <AssemblyTitle>螢幕熄燈守門員</AssemblyTitle>
+    <Description>主機保持運作、螢幕自動熄燈的守護工具</Description>
+    <Version>1.0.0</Version>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 視窗左上角與工作列圖示 -->
+    <EmbeddedResource Include="assets\app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">螢幕熄燈守門員｜Screen Off Keeper</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262B36"/>
+      <stop offset="1" stop-color="#15171D"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0B0D12"/>
+    </radialGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="262" cy="210" r="40" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- 背景：深岩灰圓角方塊 -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- 螢幕外框 -->
+  <rect x="92" y="116" width="328" height="226" rx="30" fill="#3A4150"/>
+  <!-- 熄燈的螢幕面板 -->
+  <rect x="116" y="140" width="280" height="178" rx="14" fill="url(#glow)"/>
+
+  <!-- 月亮與星星：螢幕已熄燈、夜間模式 -->
+  <circle cx="236" cy="228" r="46" fill="#FCD58A" mask="url(#crescent)"/>
+  <circle cx="320" cy="180" r="5.5" fill="#FDE7B8"/>
+  <circle cx="342" cy="216" r="3.5" fill="#FDE7B8" opacity="0.8"/>
+  <circle cx="170" cy="178" r="3.5" fill="#FDE7B8" opacity="0.6"/>
+
+  <!-- 支架 -->
+  <rect x="232" y="340" width="48" height="30" fill="#3A4150"/>
+  <rect x="180" y="364" width="152" height="20" rx="10" fill="#3A4150"/>
+
+  <!-- 守門員盾牌：主機保持運作 -->
+  <path d="M372 284 L436 308 V358 C436 402 408 430 372 446 C336 430 308 402 308 358 V308 Z"
+        fill="url(#shield)" stroke="#1A1D24" stroke-width="12" stroke-linejoin="round"/>
+  <!-- 電源符號 -->
+  <g fill="none" stroke="#0B2A20" stroke-width="9" stroke-linecap="round">
+    <path d="M356.6 352 A24 24 0 1 0 387.4 352"/>
+    <path d="M372 334 V366"/>
+  </g>
+</svg>
