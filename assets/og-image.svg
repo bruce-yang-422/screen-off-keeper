@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#0E1014"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262B36"/>
+      <stop offset="1" stop-color="#15171D"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0B0D12"/>
+    </radialGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="262" cy="210" r="40" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#page)"/>
+  <!-- 背景星點 -->
+  <g fill="#FDE7B8">
+    <circle cx="1080" cy="90" r="3" opacity="0.5"/>
+    <circle cx="1130" cy="170" r="2" opacity="0.35"/>
+    <circle cx="980" cy="60" r="2" opacity="0.3"/>
+    <circle cx="60" cy="560" r="2.5" opacity="0.3"/>
+    <circle cx="560" cy="575" r="2" opacity="0.25"/>
+  </g>
+  <circle cx="270" cy="315" r="270" fill="url(#halo)"/>
+
+  <!-- 圖示（512 → 340） -->
+  <g transform="translate(100 145) scale(0.6640625)">
+    <rect width="512" height="512" rx="112" fill="url(#bg)" stroke="#2E3440" stroke-width="3"/>
+    <rect x="92" y="116" width="328" height="226" rx="30" fill="#3A4150"/>
+    <rect x="116" y="140" width="280" height="178" rx="14" fill="url(#glow)"/>
+    <circle cx="236" cy="228" r="46" fill="#FCD58A" mask="url(#crescent)"/>
+    <circle cx="320" cy="180" r="5.5" fill="#FDE7B8"/>
+    <circle cx="342" cy="216" r="3.5" fill="#FDE7B8" opacity="0.8"/>
+    <circle cx="170" cy="178" r="3.5" fill="#FDE7B8" opacity="0.6"/>
+    <rect x="232" y="340" width="48" height="30" fill="#3A4150"/>
+    <rect x="180" y="364" width="152" height="20" rx="10" fill="#3A4150"/>
+    <path d="M372 284 L436 308 V358 C436 402 408 430 372 446 C336 430 308 402 308 358 V308 Z"
+          fill="url(#shield)" stroke="#1A1D24" stroke-width="12" stroke-linejoin="round"/>
+    <g fill="none" stroke="#0B2A20" stroke-width="9" stroke-linecap="round">
+      <path d="M356.6 352 A24 24 0 1 0 387.4 352"/>
+      <path d="M372 334 V366"/>
+    </g>
+  </g>
+
+  <!-- 文字 -->
+  <g font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif">
+    <text x="520" y="232" fill="#F0F4F8" font-size="76" font-weight="700" letter-spacing="4">螢幕熄燈守門員</text>
+    <text x="523" y="288" fill="#9CA3AF" font-family="'Segoe UI',Arial,sans-serif" font-size="32" font-weight="600" letter-spacing="8">SCREEN OFF <tspan fill="#34D399">KEEPER</tspan></text>
+    <text x="522" y="370" fill="#E5E7EB" font-size="38" font-weight="700">主機不休眠，螢幕準時熄燈</text>
+    <text x="522" y="420" fill="#9CA3AF" font-size="26">下載、編譯、AI 運算、掛機整夜都安心</text>
+  </g>
+
+  <!-- 特色標籤 -->
+  <g font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="22" font-weight="700">
+    <rect x="520" y="462" width="158" height="46" rx="23" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="599" y="493" fill="#34D399" text-anchor="middle">防滑鼠微震</text>
+    <rect x="692" y="462" width="158" height="46" rx="23" fill="#3B82F6" fill-opacity="0.15" stroke="#3B82F6" stroke-opacity="0.5"/>
+    <text x="771" y="493" fill="#93C5FD" text-anchor="middle">抗通知喚醒</text>
+    <rect x="864" y="462" width="134" height="46" rx="23" fill="#FCD58A" fill-opacity="0.12" stroke="#FCD58A" stroke-opacity="0.45"/>
+    <text x="931" y="493" fill="#FCD58A" text-anchor="middle">免安裝</text>
+  </g>
+  <text x="522" y="556" fill="#6B7280" font-family="'Segoe UI',Arial,sans-serif" font-size="22">Windows 10 / 11 · 繁體中文 · English · 日本語 · Free</text>
+</svg>

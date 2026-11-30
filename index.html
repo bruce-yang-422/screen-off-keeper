@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>螢幕熄燈守門員 Screen Off Keeper｜主機不休眠、螢幕自動關閉的 Windows 免費小工具</title>
+  <meta name="description" content="螢幕熄燈守門員是免費、免安裝的 Windows 10 / 11 小工具：讓電腦保持運作不睡眠，同時自動關閉螢幕。可過濾滑鼠微震、防止 LINE 等通知叫醒螢幕，下載、編譯、AI 運算、整夜掛機都適用。">
+  <meta name="keywords" content="螢幕熄燈守門員, Screen Off Keeper, 關閉螢幕, 螢幕自動關閉, 電腦不休眠, 防止睡眠, 關螢幕不關機, 掛機, 螢幕省電, Windows 小工具, keep awake, turn off monitor">
+  <meta name="author" content="Bruce Yang">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#181A20">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://bruce-yang-422.github.io/screen-off-keeper/">
+
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/app.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="螢幕熄燈守門員 Screen Off Keeper">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://bruce-yang-422.github.io/screen-off-keeper/">
+  <meta property="og:title" content="螢幕熄燈守門員｜主機不休眠，螢幕準時熄燈">
+  <meta property="og:description" content="免費、免安裝的 Windows 小工具。電腦保持運作、螢幕自動關閉，過濾滑鼠微震、防止通知叫醒螢幕，整夜掛機也安心。">
+  <meta property="og:image" content="https://bruce-yang-422.github.io/screen-off-keeper/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="螢幕熄燈守門員 Screen Off Keeper：主機不休眠，螢幕準時熄燈">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="螢幕熄燈守門員｜主機不休眠，螢幕準時熄燈">
+  <meta name="twitter:description" content="免費、免安裝的 Windows 小工具。電腦保持運作、螢幕自動關閉，過濾滑鼠微震、防止通知叫醒螢幕。">
+  <meta name="twitter:image" content="https://bruce-yang-422.github.io/screen-off-keeper/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="螢幕熄燈守門員 Screen Off Keeper 宣傳圖">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "螢幕熄燈守門員",
+    "alternateName": ["Screen Off Keeper", "画面消灯キーパー"],
+    "description": "讓電腦保持運作不休眠，同時自動關閉螢幕的 Windows 小工具，可過濾滑鼠微震、防止通知叫醒螢幕。",
+    "url": "https://bruce-yang-422.github.io/screen-off-keeper/",
+    "downloadUrl": "https://github.com/bruce-yang-422/screen-off-keeper/releases/latest",
+    "softwareVersion": "1.0.0",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "fileSize": "49MB",
+    "inLanguage": ["zh-TW", "en", "ja"],
+    "image": "https://bruce-yang-422.github.io/screen-off-keeper/assets/og-image.jpg",
+    "screenshot": "https://bruce-yang-422.github.io/screen-off-keeper/docs/images/screenshot-guarding-zh-TW.png",
+    "author": { "@type": "Person", "name": "Bruce Yang", "url": "https://github.com/bruce-yang-422" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "跟 Windows 內建的電源設定有什麼不同？",
+        "acceptedAnswer": { "@type": "Answer", "text": "Windows 的螢幕關閉計時很容易被影音網頁、通訊軟體擋住，也會被通知或滑鼠微震重新點亮。螢幕熄燈守門員會自己判斷是否真的有人在使用，確保螢幕關閉，被叫醒後也會再關一次，同時讓主機保持運作。" }
+      },
+      {
+        "@type": "Question",
+        "name": "需要安裝 .NET 或其他元件嗎？",
+        "acceptedAnswer": { "@type": "Answer", "text": "不需要。下載的是單一執行檔，已內含 .NET 執行環境，雙擊就能使用，也不需要系統管理員權限。" }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼 Windows 跳出 SmartScreen 警告？",
+        "acceptedAnswer": { "@type": "Answer", "text": "因為執行檔沒有付費的數位簽章。請點「其他資訊」再按「仍要執行」。程式原始碼完全公開在 GitHub，可以自行檢查或編譯。" }
+      },
+      {
+        "@type": "Question",
+        "name": "怎麼恢復成平常的電源設定？",
+        "acceptedAnswer": { "@type": "Answer", "text": "按「停止守護」或直接關閉程式，就會解除電源鎖定，Windows 會回到原本的睡眠設定。" }
+      },
+      {
+        "@type": "Question",
+        "name": "滑鼠輕輕晃一下會讓倒數重來嗎？",
+        "acceptedAnswer": { "@type": "Answer", "text": "不會。滑鼠要累積移動超過 300 像素才算有人操作，停止移動 3 秒後累積距離會歸零，桌面震動造成的 1～2 像素位移會被忽略。按鍵盤或滑鼠按鍵則會立即重新計時。" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #121419;
+      --bg-alt: #181A20;
+      --surface: #22262F;
+      --surface-2: #2A303B;
+      --border: #333A47;
+      --text: #F0F4F8;
+      --muted: #9CA3AF;
+      --subtle: #6B7280;
+      --green: #10B981;
+      --green-text: #34D399;
+      --blue: #3B82F6;
+      --blue-text: #93C5FD;
+      --moon: #FCD58A;
+      --radius: 16px;
+      --max: 1120px;
+      --font: "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green-text); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* 導覽列 */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(18, 20, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+    .brand img { width: 34px; height: 34px; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    .nav ul a:hover { color: var(--text); }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 12px;
+      font-weight: 700; font-size: 17px; text-decoration: none;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: #0EA371; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--surface-2); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    /* 首屏 */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 88px 0 96px;
+      background:
+        radial-gradient(600px 400px at 85% 20%, rgba(16, 185, 129, .12), transparent 70%),
+        radial-gradient(500px 360px at 10% 90%, rgba(59, 130, 246, .10), transparent 70%),
+        var(--bg);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      background: rgba(16, 185, 129, .12); color: var(--green-text);
+      border: 1px solid rgba(16, 185, 129, .35);
+      font-size: 14px; font-weight: 700; letter-spacing: .5px;
+    }
+    .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.2; margin: 18px 0 6px; letter-spacing: 2px; }
+    .hero .en { color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; letter-spacing: 6px; font-weight: 600; font-size: 15px; margin: 0 0 22px; }
+    .hero .en b { color: var(--green-text); }
+    .hero .lead { font-size: clamp(20px, 2.4vw, 24px); font-weight: 700; margin: 0 0 10px; }
+    .hero p.sub { color: var(--muted); margin: 0 0 30px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .meta { margin-top: 18px; color: var(--subtle); font-size: 14px; }
+    .shot {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 8px rgba(255, 255, 255, .02);
+    }
+
+    /* 區塊 */
+    section { padding: 88px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.3; margin: 0 0 12px; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 48px; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .card h3 { font-size: 19px; margin: 14px 0 6px; }
+    .card p { color: var(--muted); margin: 0; font-size: 16px; }
+    .icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: rgba(16, 185, 129, .12); color: var(--green-text);
+    }
+    .icon.blue { background: rgba(59, 130, 246, .14); color: var(--blue-text); }
+    .icon.moon { background: rgba(252, 213, 138, .12); color: var(--moon); }
+    .icon svg { width: 26px; height: 26px; }
+
+    .pain { display: flex; gap: 16px; align-items: flex-start; }
+    .pain .num {
+      flex: none; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(239, 68, 68, .14); color: #FCA5A5; font-weight: 700;
+    }
+    .pain h3 { margin: 4px 0 4px; }
+
+    /* 使用步驟 */
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 0; }
+    .step .tag {
+      display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px;
+      border-radius: 999px; margin-bottom: 4px;
+    }
+    .tag.g { background: rgba(16, 185, 129, .15); color: var(--green-text); }
+    .tag.r { background: rgba(239, 68, 68, .15); color: #FCA5A5; }
+    .tag.b { background: rgba(59, 130, 246, .15); color: var(--blue-text); }
+
+    /* 截圖 */
+    figure { margin: 0; }
+    figcaption { color: var(--muted); text-align: center; font-size: 15px; margin-top: 12px; }
+
+    /* 防微震示意 */
+    .how { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .how ol { margin: 0; padding-left: 22px; color: var(--muted); }
+    .how ol li { margin-bottom: 10px; }
+    .how ol strong { color: var(--text); }
+    .meter { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+    .meter-row { margin-bottom: 18px; }
+    .meter-row:last-child { margin-bottom: 0; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+    .bar { height: 12px; border-radius: 99px; background: #14171D; overflow: hidden; position: relative; }
+    .bar span { display: block; height: 100%; border-radius: 99px; }
+    .bar::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 75%; width: 2px; background: var(--moon); }
+    .legend { font-size: 13px; color: var(--subtle); margin-top: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; background: var(--moon); margin-right: 6px; vertical-align: middle; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 22px; margin-bottom: 12px;
+    }
+    summary {
+      cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--green-text); font-size: 24px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin: 0 0 18px; }
+
+    /* 下載 */
+    .download { text-align: center; }
+    .download .box {
+      max-width: 760px; margin: 0 auto; padding: 48px 28px;
+      border-radius: 24px; border: 1px solid rgba(16, 185, 129, .35);
+      background: radial-gradient(500px 240px at 50% 0%, rgba(16, 185, 129, .16), transparent 70%), var(--surface);
+    }
+    .download .box img { width: 96px; height: 96px; margin: 0 auto 16px; }
+    .download .cta { justify-content: center; margin-top: 26px; }
+    .note {
+      margin: 26px auto 0; max-width: 560px; text-align: left; font-size: 15px; color: var(--muted);
+      background: rgba(252, 213, 138, .07); border: 1px solid rgba(252, 213, 138, .25);
+      border-radius: 12px; padding: 14px 18px;
+    }
+    .note strong { color: var(--moon); }
+
+    footer { padding: 36px 0; color: var(--subtle); font-size: 14px; border-top: 1px solid var(--border); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .hero { padding: 56px 0 64px; }
+      .hero .wrap, .how { grid-template-columns: 1fr; gap: 36px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .nav ul { display: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .hero .en { letter-spacing: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="螢幕熄燈守門員 首頁">
+      <img src="assets/logo-icon.svg" alt="" width="34" height="34">
+      <span>螢幕熄燈守門員</span>
+    </a>
+    <nav aria-label="主要導覽">
+      <ul>
+        <li><a href="#why">為什麼需要</a></li>
+        <li><a href="#features">功能</a></li>
+        <li><a href="#how">怎麼使用</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#download">下載</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">免費 · 免安裝 · Windows 10 / 11</span>
+        <h1 id="hero-title">螢幕熄燈守門員</h1>
+        <p class="en">SCREEN OFF <b>KEEPER</b></p>
+        <p class="lead">主機不休眠，螢幕準時熄燈。</p>
+        <p class="sub">下載檔案、編譯程式、跑 AI 運算或整夜掛機時，讓電腦繼續全速工作，螢幕卻確實關閉。省電、保護面板，晚上也不會被螢幕光吵醒。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            免費下載
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/bruce-yang-422/screen-off-keeper">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub 原始碼
+          </a>
+        </div>
+        <p class="meta">最新版本 v1.0.0 · 單一執行檔約 49 MB · 不需要系統管理員權限</p>
+      </div>
+      <figure class="shot">
+        <img src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542"
+             alt="螢幕熄燈守門員守護中的畫面：主機不休眠，閒置 5 分鐘自動關螢幕" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section id="why" class="alt" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">螢幕為什麼總是關不掉？</h2>
+      <p class="section-sub">只靠 Windows 內建的電源設定，掛機過夜時常常遇到這些狀況。</p>
+      <div class="grid grid-2">
+        <div class="card pain">
+          <span class="num">1</span>
+          <div>
+            <h3>背景程式擋住螢幕關閉</h3>
+            <p>影音網頁、通訊軟體、下載工具會要求系統保持螢幕開啟，等了一整晚螢幕還是亮著。</p>
+          </div>
+        </div>
+        <div class="card pain">
+          <span class="num">2</span>
+          <div>
+            <h3>通知把螢幕叫醒</h3>
+            <p>半夜一則 LINE 訊息或 Windows 更新提示，就把剛關掉的螢幕重新點亮，而且之後一直亮著。</p>
+          </div>
+        </div>
+        <div class="card pain">
+          <span class="num">3</span>
+          <div>
+            <h3>滑鼠微震被當成有人在用</h3>
+            <p>高靈敏度的電競滑鼠只要因桌面震動移動 1～2 像素，閒置計時就會重來，螢幕永遠等不到關閉。</p>
+          </div>
+        </div>
+        <div class="card pain">
+          <span class="num">4</span>
+          <div>
+            <h3>想關螢幕卻要一直改設定</h3>
+            <p>白天和睡前的需求不同，每次都要進電源設定調整，也沒有「現在就關螢幕」的按鈕。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">一鍵守護，整夜安心</h2>
+      <p class="section-sub">主機照常工作，螢幕準時熄燈。被叫醒也會再關一次。</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="M12 8v4"/><path d="M9.2 9.6a4 4 0 1 0 5.6 0"/></svg></div>
+          <h3>主機不休眠、螢幕照常關</h3>
+          <p>鎖定系統保持運作，下載、編譯、運算都不中斷，但不會擋住螢幕關閉。</p>
+        </article>
+        <article class="card">
+          <div class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/><path d="M2 12h2M20 12h2"/></svg></div>
+          <h3>過濾滑鼠微震</h3>
+          <p>滑鼠要累積移動超過 300 像素才算有人在用，桌面震動造成的細微位移會被忽略。</p>
+        </article>
+        <article class="card">
+          <div class="icon moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></div>
+          <h3>防止通知叫醒螢幕</h3>
+          <p>螢幕被通知點亮後，只要沒有人實際操作，每 5 分鐘會自動再關一次。</p>
+        </article>
+        <article class="card">
+          <div class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3>立即關螢幕</h3>
+          <p>倒數 3 秒讓你放開滑鼠，接著馬上關閉螢幕，並自動進入守護狀態。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3>免安裝、單一檔案</h3>
+          <p>已內含 .NET 執行環境，下載後雙擊就能用，不需要系統管理員權限，也不會改動系統設定。</p>
+        </article>
+        <article class="card">
+          <div class="icon moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>繁中、English、日本語</h3>
+          <p>依 Windows 語言自動切換，也能隨時從選單更換。深色介面，夜間操作不刺眼。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section id="how" class="alt" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">三個按鈕，就這麼簡單</h2>
+      <p class="section-sub">白天保持待機，完全不影響工作；睡前或離開座位時按一下就好。</p>
+      <div class="grid grid-3 steps">
+        <div class="card step">
+          <span class="tag g">▶ 開始守護</span>
+          <h3>閒置 5 分鐘自動關螢幕</h3>
+          <p>主機保持運作並開始偵測，沒有人操作滿 5 分鐘就關閉螢幕。</p>
+        </div>
+        <div class="card step">
+          <span class="tag b">⚡ 立即關螢幕</span>
+          <h3>3 秒後馬上熄燈</h3>
+          <p>不想等 5 分鐘？倒數 3 秒後立刻關螢幕，並自動開始守護。</p>
+        </div>
+        <div class="card step">
+          <span class="tag r">⏹ 停止守護</span>
+          <h3>回到平常模式</h3>
+          <p>解除所有電源鎖定，Windows 恢復原本的睡眠設定。關閉程式也有同樣效果。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 48px;">
+        <figure>
+          <img class="shot" src="docs/images/screenshot-idle-zh-TW.png" width="640" height="542" loading="lazy"
+               alt="螢幕熄燈守門員待機中的畫面">
+          <figcaption>待機中：白天正常使用，不做任何干預</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542" loading="lazy"
+               alt="螢幕熄燈守門員守護中的畫面，顯示有效閒置時間">
+          <figcaption>守護中：顯示有效閒置時間，滿 5 分鐘就關螢幕</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 防微震 -->
+  <section aria-labelledby="jitter-title">
+    <div class="wrap how">
+      <div>
+        <h2 id="jitter-title" style="text-align: left;">怎麼分辨「有人在用」和「滑鼠在抖」？</h2>
+        <p style="color: var(--muted);">程式每秒檢查一次輸入狀態：</p>
+        <ol>
+          <li><strong>按鍵盤或滑鼠按鍵</strong>：游標沒有移動卻有輸入，一定是有人在操作，立即重新計時。</li>
+          <li><strong>移動滑鼠</strong>：把每次移動的距離累加起來，累積超過 <strong>300 像素</strong>才算有人在用。</li>
+          <li><strong>停下來 3 秒</strong>：累積距離歸零，零星的微震永遠累積不到門檻。</li>
+        </ol>
+      </div>
+      <div class="meter" role="img" aria-label="累積移動距離示意：桌面微震只有幾個像素，遠低於 300 像素門檻；刻意移動滑鼠會超過門檻">
+        <div class="meter-row">
+          <div class="meter-label"><span>桌面微震（1～2 px）</span><span>不算操作</span></div>
+          <div class="bar"><span style="width: 3%; background: var(--subtle);"></span></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>不小心碰到滑鼠（約 80 px）</span><span>不算操作</span></div>
+          <div class="bar"><span style="width: 20%; background: var(--blue);"></span></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>刻意晃動滑鼠（超過 300 px）</span><span style="color: var(--green-text);">重新計時</span></div>
+          <div class="bar"><span style="width: 92%; background: var(--green);"></span></div>
+        </div>
+        <p class="legend"><i></i>300 px 門檻</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多國語言 -->
+  <section class="alt" aria-labelledby="lang-title">
+    <div class="wrap">
+      <h2 id="lang-title">支援三種語言</h2>
+      <p class="section-sub">每種語言都依當地習慣用字撰寫，並使用合適的字型顯示。</p>
+      <div class="grid grid-3">
+        <figure>
+          <img class="shot" src="docs/images/screenshot-guarding-zh-TW.png" width="640" height="542" loading="lazy" alt="繁體中文介面：螢幕熄燈守門員">
+          <figcaption>繁體中文</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="docs/images/screenshot-guarding-en.png" width="640" height="542" loading="lazy" alt="English interface: Screen Off Keeper">
+          <figcaption>English</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="docs/images/screenshot-guarding-ja.png" width="640" height="542" loading="lazy" alt="日本語の画面：画面消灯キーパー">
+          <figcaption>日本語</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">常見問題</h2>
+      <p class="section-sub">還有其他問題，歡迎到 GitHub 提出 Issue。</p>
+      <div class="faq">
+        <details>
+          <summary>跟 Windows 內建的電源設定有什麼不同？</summary>
+          <p>Windows 的螢幕關閉計時很容易被影音網頁、通訊軟體擋住，也會被通知或滑鼠微震重新點亮。螢幕熄燈守門員會自己判斷是否真的有人在使用，確保螢幕關閉，被叫醒後也會再關一次，同時讓主機保持運作。</p>
+        </details>
+        <details>
+          <summary>需要安裝 .NET 或其他元件嗎？</summary>
+          <p>不需要。下載的是單一執行檔，已內含 .NET 執行環境，雙擊就能使用，也不需要系統管理員權限。</p>
+        </details>
+        <details>
+          <summary>為什麼 Windows 跳出 SmartScreen 警告？</summary>
+          <p>因為執行檔沒有付費的數位簽章。請點「其他資訊」再按「仍要執行」。程式原始碼完全公開在 GitHub，可以自行檢查或編譯；每個版本也附有 SHA-256 校驗碼，可以確認檔案沒有被修改。</p>
+        </details>
+        <details>
+          <summary>怎麼恢復成平常的電源設定？</summary>
+          <p>按「停止守護」或直接關閉程式，就會解除電源鎖定，Windows 會回到原本的睡眠設定。</p>
+        </details>
+        <details>
+          <summary>滑鼠輕輕晃一下會讓倒數重來嗎？</summary>
+          <p>不會。滑鼠要累積移動超過 300 像素才算有人操作，停止移動 3 秒後累積距離會歸零，桌面震動造成的 1～2 像素位移會被忽略。按鍵盤或滑鼠按鍵則會立即重新計時。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下載 -->
+  <section id="download" class="alt download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="box">
+        <img src="assets/logo-icon.svg" alt="螢幕熄燈守門員圖示" width="96" height="96" loading="lazy">
+        <h2 id="download-title">今晚就讓螢幕安心熄燈</h2>
+        <p style="color: var(--muted); margin: 0;">免費下載 · Windows 10 / 11（64 位元）· 單一執行檔，雙擊即用</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            下載最新版 v1.0.0
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/bruce-yang-422/screen-off-keeper#readme">使用說明</a>
+        </div>
+        <p class="note"><strong>第一次執行提醒：</strong>如果 Windows 顯示「Windows 已保護您的電腦」，請點「其他資訊」→「仍要執行」。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bruce Yang · 螢幕熄燈守門員 Screen Off Keeper</span>
+    <span>
+      <a href="https://github.com/bruce-yang-422/screen-off-keeper">GitHub</a> ·
+      <a href="https://github.com/bruce-yang-422/screen-off-keeper/blob/main/README.en.md" hreflang="en">English README</a> ·
+      <a href="https://github.com/bruce-yang-422/screen-off-keeper/issues">回報問題</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
