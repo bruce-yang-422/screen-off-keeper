@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="README.md">繁體中文</a> ｜ <strong>English</strong>
+  <a href="README.md">繁體中文</a> ｜ <strong>English</strong> ｜ <a href="https://screenoff.stack-base.com/">Website</a>
 </p>
 
 <p align="center">
+  <a href="https://screenoff.stack-base.com/"><img src="https://img.shields.io/badge/website-screenoff.stack--base.com-3B82F6" alt="Website"></a>
   <a href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest"><img src="https://img.shields.io/github/v/release/bruce-yang-422/screen-off-keeper?label=release&color=10B981" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6" alt="Windows 10 / 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
@@ -50,7 +51,7 @@ Relying only on Windows' built-in power settings often runs into these problems:
 
 ## Download
 
-Download the latest `screen_off_keeper_v<version>.exe` from the [Releases page](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest) and double-click it.
+Download the latest `screen_off_keeper_v<version>.exe` from the [Releases page](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest) and double-click it. For a full overview, visit the website at [screenoff.stack-base.com](https://screenoff.stack-base.com/) (in Traditional Chinese).
 
 - Portable single executable with the .NET runtime bundled
 - No administrator rights needed
@@ -155,8 +156,13 @@ screen_off_keeper/
 ├── assets/
 │   ├── app.ico              # App icon (16–256 px sizes)
 │   ├── logo-icon.svg        # Square icon
-│   └── logo-full.svg        # Horizontal logo (icon + text)
-├── docs/images/             # README screenshots (all three languages)
+│   ├── logo-full.svg        # Horizontal logo (icon + text)
+│   ├── og-image.svg / .jpg  # Social sharing preview (SVG source and 1200×630 JPG)
+│   └── apple-touch-icon.png # iOS home screen icon for the website
+├── docs/images/             # App screenshots (all three languages)
+├── index.html               # Website (GitHub Pages)
+├── CNAME                    # Custom domain screenoff.stack-base.com
+├── robots.txt / sitemap.xml # Search engine settings
 ├── Localization.cs          # UI text for each language, language detection and saved setting
 ├── MainForm.cs              # Main window, buttons and the monitoring loop
 ├── NativeMethods.cs         # Windows API declarations

@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
-  <strong>繁體中文</strong> ｜ <a href="README.en.md">English</a>
+  <strong>繁體中文</strong> ｜ <a href="README.en.md">English</a> ｜ <a href="https://screenoff.stack-base.com/">官方網站</a>
 </p>
 
 <p align="center">
+  <a href="https://screenoff.stack-base.com/"><img src="https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99-screenoff.stack--base.com-3B82F6" alt="官方網站"></a>
   <a href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest"><img src="https://img.shields.io/github/v/release/bruce-yang-422/screen-off-keeper?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=10B981" alt="最新版本"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6" alt="Windows 10 / 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
@@ -50,7 +51,7 @@
 
 ## 下載
 
-到 [Releases 頁面](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest)下載最新版的 `screen_off_keeper_v版本號.exe`，雙擊就能執行。
+到 [Releases 頁面](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest)下載最新版的 `screen_off_keeper_v版本號.exe`，雙擊就能執行。想先看完整介紹，可以到官方網站 [screenoff.stack-base.com](https://screenoff.stack-base.com/)。
 
 - 免安裝、單一執行檔，已內含 .NET 執行環境
 - 不需要系統管理員權限
@@ -155,8 +156,13 @@ screen_off_keeper/
 ├── assets/
 │   ├── app.ico              # 程式圖示（16～256 px 多尺寸）
 │   ├── logo-icon.svg        # 方形圖示
-│   └── logo-full.svg        # 橫式 Logo（圖示＋文字）
-├── docs/images/             # README 截圖（三種語言）
+│   ├── logo-full.svg        # 橫式 Logo（圖示＋文字）
+│   ├── og-image.svg / .jpg  # 社群分享預覽圖（SVG 原檔與 1200×630 JPG）
+│   └── apple-touch-icon.png # 網站的 iOS 主畫面圖示
+├── docs/images/             # 程式截圖（三種語言）
+├── index.html               # 官方網站（GitHub Pages）
+├── CNAME                    # 網站自訂網域 screenoff.stack-base.com
+├── robots.txt / sitemap.xml # 搜尋引擎設定
 ├── Localization.cs          # 多國語言文字、語言偵測與設定儲存
 ├── MainForm.cs              # 主視窗、按鈕與巡檢邏輯
 ├── NativeMethods.cs         # Windows API 宣告
