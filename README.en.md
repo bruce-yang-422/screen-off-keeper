@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest"><img src="https://img.shields.io/github/v/release/bruce-yang-422/screen-off-keeper?label=release&color=10B981" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6" alt="Windows 10 / 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
   <img src="https://img.shields.io/badge/UI-WinForms-10B981" alt="WinForms">
@@ -46,6 +47,17 @@ Relying only on Windows' built-in power settings often runs into these problems:
 - **Multiple languages**: English, Traditional Chinese and Japanese. The language follows your Windows display language on first launch, and you can switch at any time from the language menu in the top-right corner.
 - **Portable single executable**: the .NET runtime is bundled, so you just double-click it. No installation and no administrator rights needed.
 - **Single instance**: only one copy runs at a time.
+
+## Download
+
+Download the latest `screen_off_keeper_v<version>.exe` from the [Releases page](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest) and double-click it.
+
+- Portable single executable with the .NET runtime bundled
+- No administrator rights needed
+- Each release's notes include a SHA-256 checksum so you can verify the download
+
+> [!WARNING]
+> The executable is not code-signed, so on first run Windows SmartScreen may show "Windows protected your PC". Click "More info" → "Run anyway".
 
 ## Usage
 

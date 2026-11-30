@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/bruce-yang-422/screen-off-keeper/releases/latest"><img src="https://img.shields.io/github/v/release/bruce-yang-422/screen-off-keeper?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=10B981" alt="最新版本"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6" alt="Windows 10 / 11">
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
   <img src="https://img.shields.io/badge/UI-WinForms-10B981" alt="WinForms">
@@ -46,6 +47,17 @@
 - **多國語言**：支援繁體中文、English、日本語。第一次開啟時會依 Windows 顯示語言自動選擇，也可以從右上角的語言選單隨時切換。
 - **免安裝、單一執行檔**：已內含 .NET 執行環境，下載後雙擊就能使用，不需要系統管理員權限。
 - **避免重複開啟**：同一時間只會有一個程式在執行。
+
+## 下載
+
+到 [Releases 頁面](https://github.com/bruce-yang-422/screen-off-keeper/releases/latest)下載最新版的 `screen_off_keeper_v版本號.exe`，雙擊就能執行。
+
+- 免安裝、單一執行檔，已內含 .NET 執行環境
+- 不需要系統管理員權限
+- 每個版本的 Release 說明都附有 SHA-256 校驗碼，可以確認下載的檔案是否完整
+
+> [!WARNING]
+> 執行檔沒有數位簽章，第一次執行時 Windows SmartScreen 可能會跳出「Windows 已保護您的電腦」。請點「其他資訊」→「仍要執行」。
 
 ## 使用方式
 
